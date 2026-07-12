@@ -59,7 +59,7 @@
       "name": "constant.numeric.flux"
     },
     "keywords": {
-      "match": "\\b(flow|type|goal|when|unless|else|repeat|until|each|in|flat|loop|watch|timeout|budget|for|every|match|case|default|route|fallback|branch|block|seq|pipe|parallel|race|try|catch|retry|confirm|throttle|debounce|assert|verify|memo|await|as|peek|return|do)\\b",
+      "match": "\\b(flow|op|permissions|agent|channel|datasource|trigger|journey|type|goal|when|unless|else|repeat|until|each|in|flat|loop|watch|timeout|budget|for|every|match|case|default|route|fallback|branch|block|seq|pipe|parallel|race|try|catch|retry|confirm|throttle|debounce|assert|verify|memo|await|as|peek|return|do)\\b",
       "name": "keyword.control.flux"
     },
     "builtin-types": {

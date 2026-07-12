@@ -175,7 +175,8 @@ class FluxLexer : LexerBase() {
         // Structural / control-flow keywords. Deliberately NOT included: effect names like
         // `read`/`delete`/`model`/`network` — those are common op names and must stay plain identifiers.
         private val KEYWORDS: Set<String> = hashSetOf(
-            "flow", "type", "goal",
+            "flow", "op", "permissions", "agent", "channel", "datasource", "trigger", "journey",
+            "type", "goal",
             "when", "unless", "else",
             "repeat", "until", "each", "in", "flat",
             "loop", "watch", "timeout", "budget", "for", "every",

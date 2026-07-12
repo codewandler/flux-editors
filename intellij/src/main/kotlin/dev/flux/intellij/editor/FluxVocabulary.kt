@@ -7,7 +7,8 @@ package dev.flux.intellij.editor
  */
 object FluxVocabulary {
     val KEYWORDS = listOf(
-        "flow", "type", "when", "unless", "else", "repeat", "until", "each", "in", "flat",
+        "flow", "op", "permissions", "agent", "channel", "datasource", "trigger", "journey",
+        "type", "when", "unless", "else", "repeat", "until", "each", "in", "flat",
         "loop", "timeout", "budget", "match", "case", "default", "route", "fallback", "branch",
         "block", "pipe", "parallel", "race", "try", "catch", "retry", "confirm", "throttle",
         "debounce", "assert", "verify", "memo", "await", "as", "peek", "return", "do",
@@ -29,6 +30,7 @@ object FluxVocabulary {
     /** Short hover docs, keyed by keyword/node. Sourced from crates/flux-lang/docs/syntax.md. */
     val DOCS: Map<String, String> = mapOf(
         "flow" to "Declares a flow: <code>flow name(params) -&gt; ReturnType</code>. The unit of execution.",
+        "permissions" to "Declares an app-wide exact-operation capability ceiling with <code>allow</code>/<code>deny</code> attributes.",
         "type" to "A structural type declaration (record fields, or <code>| variant</code> unions).",
         "when" to "Conditional branch. Runs the body when the condition is truthy; optional <code>else</code>.",
         "unless" to "Guard clause — sugar for <code>when !cond</code>. No <code>else</code> branch.",
