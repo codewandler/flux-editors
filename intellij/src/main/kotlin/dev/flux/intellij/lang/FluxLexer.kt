@@ -185,6 +185,13 @@ class FluxLexer : LexerBase() {
             "parallel", "race",
             "try", "catch", "retry",
             "confirm", "throttle", "debounce",
+            // Canonical header-option labels (flux L-96): `confirm "…", risk: high`,
+            // `retry 3, backoff: exponential, delay: 500ms`, `throttle "api", max: 5, per: 1m`,
+            // `debounce "save", wait: 300ms`. `until`/`every`/`when`/`for` are already above as
+            // structural words. This lexer is context-free, so a prelude call like `max(a, b)`
+            // colours as a keyword here; flux's own CST highlighter classifies it by parent node
+            // and gets that case right.
+            "risk", "backoff", "delay", "per", "max", "wait",
             "assert", "verify",
             "memo", "await", "as", "peek",
             "return", "do",
