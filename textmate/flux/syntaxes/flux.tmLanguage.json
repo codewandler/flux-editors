@@ -4,6 +4,7 @@
   "scopeName": "source.flux",
   "patterns": [
     { "include": "#comments" },
+    { "include": "#quoted-field-access" },
     { "include": "#strings" },
     { "include": "#annotations" },
     { "include": "#symbols" },
@@ -17,6 +18,14 @@
     "comments": {
       "match": "#.*$",
       "name": "comment.line.number-sign.flux"
+    },
+    "quoted-field-access": {
+      "name": "meta.accessor.brackets.flux",
+      "begin": "(?<=[\\w\\]])(\\[)(?=\")",
+      "beginCaptures": { "1": { "name": "punctuation.section.brackets.begin.flux" } },
+      "end": "(\\])",
+      "endCaptures": { "1": { "name": "punctuation.section.brackets.end.flux" } },
+      "patterns": [{ "include": "#strings" }]
     },
     "strings": {
       "patterns": [

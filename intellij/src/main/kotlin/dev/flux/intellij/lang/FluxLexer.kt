@@ -9,6 +9,9 @@ import com.intellij.psi.tree.IElementType
  * classify each token for coloring, brace matching, and commenting. Each token is determined purely by
  * scanning forward from its start, so restarting at any token boundary (state 0) is always correct.
  *
+ * JSON-quoted field keys such as `$headers["content-type"]` deliberately reuse STRING plus the
+ * bracket tokens; the lexer must not reinterpret punctuation inside the quoted key as path syntax.
+ *
  * Lexical rules mirror crates/flux-lang/docs/syntax.md and the keyword set in crates/flux-lang/src/parse.rs.
  */
 class FluxLexer : LexerBase() {
