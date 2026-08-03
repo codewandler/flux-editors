@@ -7,7 +7,8 @@ package dev.flux.intellij.editor
  */
 object FluxVocabulary {
     val KEYWORDS = listOf(
-        "flow", "type", "when", "unless", "else", "repeat", "until", "each", "in", "flat",
+        "flow", "op", "permissions", "agent", "channel", "datasource", "trigger", "journey",
+        "type", "when", "unless", "else", "repeat", "until", "each", "in", "flat",
         "loop", "timeout", "budget", "match", "case", "default", "route", "fallback", "branch",
         "block", "pipe", "parallel", "race", "try", "catch", "retry", "confirm", "throttle",
         "debounce", "assert", "verify", "memo", "await", "as", "peek", "return", "do",
@@ -29,6 +30,7 @@ object FluxVocabulary {
     /** Short hover docs, keyed by keyword/node. Sourced from crates/flux-lang/docs/syntax.md. */
     val DOCS: Map<String, String> = mapOf(
         "flow" to "Declares a flow: <code>flow name(params) -&gt; ReturnType</code>. The unit of execution.",
+        "permissions" to "Declares an app-wide exact-operation capability ceiling with <code>allow</code>/<code>deny</code> attributes.",
         "type" to "A structural type declaration (record fields, or <code>| variant</code> unions).",
         "when" to "Conditional branch. Runs the body when the condition is truthy; optional <code>else</code>.",
         "unless" to "Guard clause — sugar for <code>when !cond</code>. No <code>else</code> branch.",
@@ -56,6 +58,14 @@ object FluxVocabulary {
         "confirm" to "Human-in-the-loop approval gate: <code>confirm \"msg\", risk: low|medium|high|critical</code>.",
         "throttle" to "At most <code>max</code> executions per sliding <code>window</code> ms.",
         "debounce" to "Fire the body only after <code>wait</code> ms of quiet.",
+        // Canonical header-option labels (flux L-96). `until`/`every`/`when`/`for` are documented
+        // above with the constructs they belong to.
+        "risk" to "Approval tier of a <code>confirm</code> gate: <code>risk: low|medium|high|destructive</code>.",
+        "backoff" to "Wait-growth strategy between <code>retry</code> attempts: <code>backoff: exponential</code>.",
+        "delay" to "Wait before the first <code>retry</code> re-attempt: <code>delay: 500ms</code>.",
+        "max" to "Executions allowed per <code>throttle</code> window: <code>throttle \"api\", max: 5, per: 1m</code>.",
+        "per" to "The sliding window a <code>throttle</code> counts over: <code>per: 1m</code>.",
+        "wait" to "Quiet period a <code>debounce</code> waits out: <code>debounce \"save\", wait: 300ms</code>.",
         "assert" to "Abort the flow if the condition is falsey; optional message argument.",
         "verify" to "Run a command and assert its output contains a pattern: <code>verify P in cmd</code>.",
         "memo" to "Cross-turn cache: <code>memo \$x = expr</code> computes once per session.",

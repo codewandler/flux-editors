@@ -18,6 +18,7 @@ flow route-call(utterance: String, caller_id: String) -> RouteResult
 
   @effect(network)
   $page = web_fetch("https://status.example.com")
+  $content_type = $page.headers["content-type"]
 
   when $extract.intent == "book_flight"
     $slots = $extract.slots

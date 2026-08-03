@@ -9,6 +9,9 @@ import com.intellij.psi.tree.IElementType
  * classify each token for coloring, brace matching, and commenting. Each token is determined purely by
  * scanning forward from its start, so restarting at any token boundary (state 0) is always correct.
  *
+ * JSON-quoted field keys such as `$headers["content-type"]` deliberately reuse STRING plus the
+ * bracket tokens; the lexer must not reinterpret punctuation inside the quoted key as path syntax.
+ *
  * Lexical rules mirror crates/flux-lang/docs/syntax.md and the keyword set in crates/flux-lang/src/parse.rs.
  */
 class FluxLexer : LexerBase() {
@@ -175,7 +178,8 @@ class FluxLexer : LexerBase() {
         // Structural / control-flow keywords. Deliberately NOT included: effect names like
         // `read`/`delete`/`model`/`network` — those are common op names and must stay plain identifiers.
         private val KEYWORDS: Set<String> = hashSetOf(
-            "flow", "type", "goal",
+            "flow", "op", "permissions", "agent", "channel", "datasource", "trigger", "journey",
+            "type", "goal",
             "when", "unless", "else",
             "repeat", "until", "each", "in", "flat",
             "loop", "watch", "timeout", "budget", "for", "every",
@@ -184,6 +188,13 @@ class FluxLexer : LexerBase() {
             "parallel", "race",
             "try", "catch", "retry",
             "confirm", "throttle", "debounce",
+            // Canonical header-option labels (flux L-96): `confirm "…", risk: high`,
+            // `retry 3, backoff: exponential, delay: 500ms`, `throttle "api", max: 5, per: 1m`,
+            // `debounce "save", wait: 300ms`. `until`/`every`/`when`/`for` are already above as
+            // structural words. This lexer is context-free, so a prelude call like `max(a, b)`
+            // colours as a keyword here; flux's own CST highlighter classifies it by parent node
+            // and gets that case right.
+            "risk", "backoff", "delay", "per", "max", "wait",
             "assert", "verify",
             "memo", "await", "as", "peek",
             "return", "do",
